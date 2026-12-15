@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wifi-sentinel-ai"
+version = "0.1.0"
+description = "Local Wi-Fi security assessment platform with CLI and web API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "sqlalchemy>=2.0,<3.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "pydantic-settings>=2.5,<3.0",
+  "typer>=0.12,<1.0",
+  "rich>=13.8,<15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9.0", "httpx>=0.27,<1.0", "ruff>=0.6,<1.0"]
+
+[project.scripts]
+sentinel = "cli.main:app"
+
+[tool.setuptools]
+packages = ["cli", "backend", "backend.app", "backend.app.api", "backend.app.api.routes", "backend.app.core", "backend.app.db", "backend.app.models", "backend.app.services"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
